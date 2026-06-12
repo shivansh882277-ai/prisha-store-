@@ -1,0 +1,1409 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Prisha Budget Store - Stationery, DIY & Divine Offerings</title>
+  <!-- Google Fonts Connection -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800;900&family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=JetBrains+Mono:wght@400;700;800&display=swap" rel="stylesheet">
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Lucide Icons via CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            art: {
+              charcoal: '#2D2926',
+              yellow: '#FFB703',
+              pink: '#F72585',
+              green: '#49A078',
+              gold: '#FB8500',
+              cream: '#FDFBF7',
+              lightblue: '#8ECAE6',
+              red: '#E63946',
+            }
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Inter"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace']
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #FDFBF7;
+      border-left: 2px solid #2D2926;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #2D2926;
+      border-radius: 4px;
+    }
+    /* Simple Animation */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fadeIn {
+      animation: fadeIn 0.3s ease forwards;
+    }
+  </style>
+</head>
+<body class="bg-[#FDFBF7] font-sans text-art-charcoal antialiased select-none min-h-screen flex flex-col">
+
+  <!-- ALERT RIBBON -->
+  <div class="bg-art-pink py-2 px-4 text-center text-[10px] font-black text-white uppercase tracking-widest flex items-center justify-center gap-2 border-b-2 border-art-charcoal">
+    <i data-lucide="sparkles" class="w-3.5 h-3.5 text-art-yellow animate-bounce"></i>
+    <span>PRISHA MEGA BUDGET LAUNCH: FREE DELIVERY ABOVE ₹299! USE COUPON CODE <strong class="underline text-art-yellow">PRISHA10</strong> FOR 10% OFF</span>
+  </div>
+
+  <!-- HEAD navigation bar -->
+  <header class="sticky top-0 z-30 border-b-4 border-art-charcoal bg-[#FDFBF7] py-2 shadow-sm">
+    <div class="mx-auto flex max-w-7xl items-center justify-between px-4 py-2 md:px-6">
+      <div id="brand-logo-container" onclick="switchTab('shop'); resetFilters();" class="flex cursor-pointer items-center gap-3">
+        <div class="flex h-11 w-11 items-center justify-center rounded-xl bg-art-gold border-2 border-art-charcoal text-art-charcoal shadow-[3px_3px_0px_#2D2926] font-black text-xl">
+          P
+        </div>
+        <div>
+          <h1 class="font-serif text-lg font-black text-art-charcoal leading-none md:text-xl">
+            Prisha <span class="bg-art-lightblue border border-art-charcoal px-1.5 py-0.5 rounded text-[12px] font-sans uppercase font-black shadow-[1.5px_1.5px_0px_#2D2926] relative -top-0.5 ml-1">Budget Store</span>
+          </h1>
+          <p class="text-[9px] text-slate-500 mt-1 uppercase font-extrabold tracking-widest">Stationery • DIY • Deity Statues • Indian Snacks</p>
+        </div>
+      </div>
+
+      <!-- Quick Search Bar -->
+      <div class="hidden max-w-sm flex-1 px-8 md:block">
+        <div class="relative">
+          <i data-lucide="search" class="absolute left-3 top-1/2 -translate-y-1/2 text-art-charcoal w-4 h-4"></i>
+          <input id="search-header-input" type="text" placeholder="Search stationery, snacks, deities..." onchange="handleSearch(this.value)" class="w-full rounded-lg border-2 border-art-charcoal bg-white py-2 pl-9 pr-4 text-xs font-semibold focus:outline-hidden shadow-[2px_2px_0px_#2D2926] transition-all" />
+        </div>
+      </div>
+
+      <!-- Nav Links -->
+      <div class="flex items-center gap-3.5">
+        <nav class="flex items-center gap-2 text-xs">
+          <button onclick="switchTab('shop')" id="btn-tab-shop" class="tab-btn rounded-lg px-3.5 py-1.5 transition-all text-xs font-black uppercase tracking-wider border-2 bg-art-charcoal border-art-charcoal text-white shadow-[2px_2px_0px_#E63946]">Shop</button>
+          <button onclick="switchTab('wishlist')" id="btn-tab-wishlist" class="tab-btn relative rounded-lg px-3.5 py-1.5 transition-all text-xs font-black uppercase tracking-wider border-2 bg-white border-art-charcoal text-art-charcoal hover:bg-art-cream shadow-[2px_2px_0px_#2D2926]">
+            <span>Wishlist</span>
+            <span id="wishlist-count-badge" class="hidden absolute -top-1.5 -right-1.5 flex h-4 w-4 items-center justify-center rounded-full bg-art-red border border-art-charcoal text-[9px] font-black text-white">0</span>
+          </button>
+          <button onclick="switchTab('orders')" id="btn-tab-orders" class="tab-btn rounded-lg px-3.5 py-1.5 transition-all text-xs font-black uppercase tracking-wider border-2 bg-white border-art-charcoal text-art-charcoal hover:bg-art-cream shadow-[2px_2px_0px_#2D2926]">My Orders</button>
+        </nav>
+        <span class="h-6 w-[2px] bg-art-charcoal"></span>
+        <button onclick="toggleCart(true)" class="relative flex h-10 w-10 items-center justify-center rounded-xl bg-art-charcoal text-white border-2 border-art-charcoal shadow-[3px_3px_0px_#FFB703] transition-all" title="Open Cart">
+          <i data-lucide="shopping-bag" class="w-4 h-4"></i>
+          <span id="cart-count-badge" class="hidden absolute -top-2 -right-2 flex h-5 w-5 items-center justify-center rounded-full bg-art-yellow text-[9px] font-black text-art-charcoal border-2 border-art-charcoal">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- DYNAMIC TOAST CONTAINER -->
+  <div id="toast-notification" class="hidden fixed top-24 left-1/2 -translate-x-1/2 z-50 bg-art-green border-4 border-art-charcoal px-6 py-3 rounded-xl shadow-[4px_4px_0px_#2D2926] text-art-cream font-black flex items-center gap-2 text-xs">
+    <i data-lucide="check-circle" class="w-4 h-4"></i>
+    <span id="toast-message">Success!</span>
+  </div>
+
+  <main class="mx-auto w-full max-w-7xl flex-1 px-4 py-8 md:px-6">
+
+    <!-- HERO PANEL (Visible on main Shop tab) -->
+    <section id="hero-panel" class="relative overflow-hidden bg-[#FDFBF7] pb-12 border-b-4 border-art-charcoal mb-8">
+      <div class="grid grid-cols-1 gap-10 md:grid-cols-2 lg:items-center pt-4">
+        <div class="space-y-6">
+          <span class="inline-flex items-center gap-1 px-3 py-1 rounded-lg border-2 border-art-charcoal bg-art-yellow text-[10px] font-black uppercase tracking-wider shadow-[2px_2px_0px_#2D2926]">
+            <i data-lucide="star" class="w-3.5 h-3.5 text-art-charcoal"></i> India's Premium Aesthetic Craft & Munchies Corner
+          </span>
+          <h2 class="font-serif text-4xl font-black tracking-tight text-art-charcoal md:text-5xl leading-tight">
+            Pristine Artistry.<br />Delectable Snacking.<br />
+            <span class="bg-art-green text-art-charcoal px-3 py-0.5 border-2 border-art-charcoal shadow-[4px_4px_0px_#2D2926] inline-block mt-2 font-black">All Under Budget Pricing!</span>
+          </h2>
+          <p class="text-xs text-slate-600 leading-relaxed max-w-sm font-semibold">
+            Prisha Budget Store bridges Indian folk-weavers, pottery pioneers, and gourmet kitchens directly to you. Enjoy beautiful aesthetic journals, DIY crafts, fresh snacks, and sandstone carvings.
+          </p>
+          <div class="grid grid-cols-3 gap-4 pt-3 select-none">
+            <div class="border-l-4 border-art-red pl-3"><h5 class="text-xs font-bold">₹79 Starting</h5><p class="text-[9px] text-slate-500 uppercase font-black">Lowest catalog price</p></div>
+            <div class="border-l-4 border-[#8ECAE6] pl-3"><h5 class="text-xs font-bold">100% Earthy</h5><p class="text-[9px] text-slate-500 uppercase font-black">Cooperative sourcing</p></div>
+            <div class="border-l-4 border-art-green pl-3"><h5 class="text-xs font-bold">COD Available</h5><p class="text-[9px] text-slate-500 uppercase font-black">No advance payments</p></div>
+          </div>
+        </div>
+        <div class="grid grid-cols-12 gap-3 h-72 md:h-80 bg-white p-3 rounded-xl border-4 border-art-charcoal shadow-[8px_8px_0px_#2D2926]">
+          <div class="col-span-7 h-full rounded-lg overflow-hidden relative border-2 border-art-charcoal bg-slate-100">
+            <img src="https://images.unsplash.com/photo-1561054790-237c1543b593?auto=format&fit=crop&w=500&q=80" alt="Holy deity" class="h-full w-full object-cover" />
+            <span class="absolute bottom-2.5 left-2.5 bg-art-gold border-2 border-art-charcoal px-1.5 py-0.5 text-[9px] font-black uppercase text-art-charcoal rounded">Traditional Brasses</span>
+          </div>
+          <div class="col-span-5 h-full grid grid-rows-2 gap-3">
+            <div class="rounded-lg overflow-hidden relative border-2 border-art-charcoal bg-slate-100">
+              <img src="https://images.unsplash.com/photo-1531346878377-a5be20888e57?auto=format&fit=crop&w=400&q=80" alt="Diary journal" class="h-full w-full object-cover" />
+              <span class="absolute bottom-1.5 left-1.5 bg-art-lightblue border-2 border-art-charcoal px-1 rounded text-[8px] font-black uppercase text-art-charcoal">Stationery</span>
+            </div>
+            <div class="rounded-lg overflow-hidden relative border-2 border-art-charcoal bg-slate-100">
+              <img src="https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?auto=format&fit=crop&w=400&q=80" alt="Diy kits" class="h-full w-full object-cover" />
+              <span class="absolute bottom-1.5 left-1.5 bg-art-green border-2 border-art-charcoal px-1 rounded text-[8px] font-black uppercase text-art-charcoal">DIY Crafts</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- INTEL BUNDLE BUILDER WIDGET -->
+    <section id="bundle-builder-widget" class="hidden rounded-xl border-4 border-art-charcoal bg-art-yellow/15 p-5 md:p-6 shadow-[6px_6px_0px_#2D2926] mb-8 animate-fadeIn">
+      <div class="flex flex-col md:flex-row gap-4 items-start justify-between">
+        <div>
+          <div class="flex items-center gap-1.5">
+            <div class="flex h-6 w-6 items-center justify-center rounded bg-art-red text-white border-2 border-art-charcoal shadow-[1.5px_1.5px_0px_#2D2926]">
+              <i data-lucide="gift" class="w-3.5 h-3.5"></i>
+            </div>
+            <h3 class="text-xs font-black uppercase tracking-tight font-serif">Prisha's Intelligent Budget Bundle Optimizer</h3>
+          </div>
+          <p class="text-3xs text-slate-600 max-w-md font-semibold mt-1">
+            Choose your price limit and target lifestyle mood! Our optimizer packages outstanding items together with massive secret discount reductions.
+          </p>
+        </div>
+        <div class="bg-white px-2.5 py-1 rounded border-2 border-art-charcoal text-[9px] font-black uppercase shadow-[1.5px_1.5px_0px_#2D2926] text-art-pink">
+          * Bundles also carry an automatic ₹50 extra coupon discount
+        </div>
+      </div>
+
+      <div class="mt-4 grid grid-cols-1 md:grid-cols-12 gap-5 pt-4 border-t-2 border-dashed border-art-charcoal/20">
+        <div class="md:col-span-4">
+          <label class="block text-[9px] font-black text-slate-500 uppercase tracking-wider mb-2">My Spend Budget</label>
+          <div class="grid grid-cols-3 gap-2">
+            <button onclick="setBundleBudget('350')" id="btn-budget-350" class="bundle-budget-btn rounded-lg py-1 text-[10px] font-black border-2 border-art-charcoal bg-white shadow-[2px_2px_0px_#2D2926]">Under ₹350</button>
+            <button onclick="setBundleBudget('600')" id="btn-budget-600" class="bundle-budget-btn rounded-lg py-1 text-[10px] font-black border-2 border-art-charcoal bg-art-charcoal text-white shadow-[2px_2px_0px_#E63946]">Under ₹600</button>
+            <button onclick="setBundleBudget('1000')" id="btn-budget-1000" class="bundle-budget-btn rounded-lg py-1 text-[10px] font-black border-2 border-art-charcoal bg-white shadow-[2px_2px_0px_#2D2926]">Under ₹1000</button>
+          </div>
+        </div>
+
+        <div class="md:col-span-4">
+          <label class="block text-[9px] font-black text-slate-500 uppercase tracking-wider mb-2">Set Bundle Mood Vibe</label>
+          <div class="grid grid-cols-3 gap-2">
+            <button onclick="setBundleVibe('art-study')" id="btn-vibe-art-study" class="bundle-vibe-btn rounded-lg py-1 text-[10px] font-black border-2 border-art-charcoal bg-art-charcoal text-white shadow-[2px_2px_0px_#E63946]">✍️ Study</button>
+            <button onclick="setBundleVibe('sacred-spiritual')" id="btn-vibe-sacred-spiritual" class="bundle-vibe-btn rounded-lg py-1 text-[10px] font-black border-2 border-art-charcoal bg-white shadow-[2px_2px_0px_#2D2926]">🕉️ Divine</button>
+            <button onclick="setBundleVibe('weekend-relax')" id="btn-vibe-weekend-relax" class="bundle-vibe-btn rounded-lg py-1 text-[10px] font-black border-2 border-art-charcoal bg-white shadow-[2px_2px_0px_#2D2926]">🌸 Craft</button>
+          </div>
+        </div>
+
+        <div class="md:col-span-4 rounded-xl bg-white border-2 border-art-charcoal p-3.5 shadow-[4px_4px_0px_#2D2926]" id="bundle-outcome-card">
+          <!-- Dynamic Bundle Output -->
+        </div>
+      </div>
+    </section>
+
+    <!-- SHOP CATALOG CONTENT -->
+    <section id="shop-catalog" class="space-y-6">
+      
+      <!-- Filters Row -->
+      <div class="flex flex-col gap-4 border-b-2 border-dashed border-art-charcoal/20 pb-4 md:flex-row md:items-center md:justify-between">
+        <div class="flex items-center gap-1.5 overflow-x-auto pb-1.5 scrollbar-none">
+          <button onclick="filterCategory('all')" id="cat-all" class="cat-btn flex items-center gap-1 rounded bg-art-gold border-2 border-art-charcoal px-3 py-1.5 text-xs font-black uppercase tracking-wide whitespace-nowrap shadow-[2px_2px_0px_#2D2926]"><i data-lucide="store" class="w-3.5 h-3.5"></i>All Products</button>
+          <button onclick="filterCategory('stationery')" id="cat-stationery" class="cat-btn flex items-center gap-1 rounded bg-white border-2 border-art-charcoal px-3 py-1.5 text-xs font-black uppercase tracking-wide whitespace-nowrap shadow-[2px_2px_0px_#2D2926]"><i data-lucide="book-open" class="w-3.5 h-3.5"></i>Stationery</button>
+          <button onclick="filterCategory('diy')" id="cat-diy" class="cat-btn flex items-center gap-1 rounded bg-white border-2 border-art-charcoal px-3 py-1.5 text-xs font-black uppercase tracking-wide whitespace-nowrap shadow-[2px_2px_0px_#2D2926]"><i data-lucide="scissors" class="w-3.5 h-3.5"></i>DIY Decor</button>
+          <button onclick="filterCategory('snacks')" id="cat-snacks" class="cat-btn flex items-center gap-1 rounded bg-white border-2 border-art-charcoal px-3 py-1.5 text-xs font-black uppercase tracking-wide whitespace-nowrap shadow-[2px_2px_0px_#2D2926]"><i data-lucide="cookie" class="w-3.5 h-3.5"></i>Snacks</button>
+          <button onclick="filterCategory('hindu-gods')" id="cat-hindu-gods" class="cat-btn flex items-center gap-1 rounded bg-white border-2 border-art-charcoal px-3 py-1.5 text-xs font-black uppercase tracking-wide whitespace-nowrap shadow-[2px_2px_0px_#2D2926]"><i data-lucide="sparkles" class="w-3.5 h-3.5"></i>Divine Deities</button>
+        </div>
+
+        <div class="flex items-center gap-2 justify-between md:justify-end">
+          <span id="results-count" class="text-[9px] text-slate-500 font-extrabold tracking-widest uppercase bg-art-lightblue/20 px-2 py-1 border border-art-charcoal/10 rounded">...</span>
+          <div class="bg-white px-2.5 py-1.5 rounded border-2 border-art-charcoal shadow-[2px_2px_0px_#2D2926]">
+            <select id="sort-picker" onchange="handleSort(this.value)" class="bg-transparent text-xs font-black text-art-charcoal border-none focus:outline-hidden cursor-pointer uppercase tracking-wide">
+              <option value="featured">Featured Favorites</option>
+              <option value="low-to-high">Price: Low to High</option>
+              <option value="high-to-low">Price: High to Low</option>
+              <option value="rating">Ratings Count</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Catalog Grid -->
+      <div id="catalog-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 animate-fadeIn">
+        <!-- JS Populated cards -->
+      </div>
+    </section>
+
+    <!-- WISHLIST VIEW -->
+    <section id="wishlist-section" class="hidden space-y-6">
+      <div class="border-b-2 border-dashed border-art-charcoal/20 pb-4">
+        <h2 class="font-serif text-xl font-black uppercase text-art-charcoal">My Saved Wishlist</h2>
+        <p class="text-[10px] text-slate-500 font-semibold mt-0.5">A dynamic bookmark of gorgeous stationery, treats & deities which catch your eye</p>
+      </div>
+      <div id="wishlist-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 animate-fadeIn">
+        <!-- Wishlisted items -->
+      </div>
+    </section>
+
+    <!-- ORDERS VIEW -->
+    <section id="orders-section" class="hidden space-y-6">
+      <div class="border-b-2 border-dashed border-art-charcoal/20 pb-4">
+        <h2 class="font-serif text-xl font-black uppercase text-art-charcoal">My Order Receipts</h2>
+        <p class="text-[10px] text-slate-500 font-semibold mt-0.5">Track shipping statuses of placed packages and view receipts</p>
+      </div>
+      <div id="orders-list-container" class="space-y-6 animate-fadeIn">
+        <!-- Order history logs -->
+      </div>
+    </section>
+
+    <!-- VALUE BADGES PANEL -->
+    <section class="mt-12 bg-white border-4 border-art-charcoal p-5 shadow-[6px_6px_0px_#2D2926] rounded-xl grid grid-cols-1 md:grid-cols-3 gap-6 select-none leading-relaxed">
+      <div class="flex items-start gap-3">
+        <div class="h-10 w-10 flex items-center justify-center rounded-xl bg-art-lightblue/20 text-art-charcoal border-2 border-art-charcoal shadow-[2px_2px_0px_#2D2926] shrink-0 font-black"><i data-lucide="store" class="w-5 h-5"></i></div>
+        <div>
+          <h4 class="text-xs font-black font-serif">100% Value Store Sourcing</h4>
+          <p class="text-[10px] text-slate-600 mt-1 font-semibold">We bypass intermediate retail wholesalers to pass maximal pricing benefits down to final buyers directly.</p>
+        </div>
+      </div>
+      <div class="flex items-start gap-3">
+        <div class="h-10 w-10 flex items-center justify-center rounded-xl bg-art-pink/15 text-art-charcoal border-2 border-art-charcoal shadow-[2px_2px_0px_#2D2926] shrink-0 font-black"><i data-lucide="scissors" class="w-5 h-5"></i></div>
+        <div>
+          <h4 class="text-xs font-black font-serif">Supported Women Artisans</h4>
+          <p class="text-[10px] text-slate-600 mt-1 font-semibold">DIY kits and sacred brass sculptures are crafted by rural women weaving self-help groups and potters cooperative associations.</p>
+        </div>
+      </div>
+      <div class="flex items-start gap-3">
+        <div class="h-10 w-10 flex items-center justify-center rounded-xl bg-art-yellow/20 text-art-charcoal border-2 border-art-charcoal shadow-[2px_2px_0px_#2D2926] shrink-0 font-black"><i data-lucide="cookie" class="w-5 h-5"></i></div>
+        <div>
+          <h4 class="text-xs font-black font-serif">Fresh Nitrogen Packaged Snacks</h4>
+          <p class="text-[10px] text-slate-600 mt-1 font-semibold">Edible food elements are packed using modern double-film moisture validation sheets to keep high crispiness intact.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- CART SIDE DRAWER -->
+  <div id="cart-drawer-overlay" class="hidden fixed inset-0 z-40 bg-slate-950/40 backdrop-blur-3xs flex justify-end">
+    <div onclick="toggleCart(false)" class="absolute inset-0"></div>
+    <div class="relative z-10 flex h-full w-full max-w-md flex-col bg-art-cream border-l-4 border-art-charcoal shadow-[-6px_0px_0px_#2D2926] animate-fadeIn">
+      <!-- Header -->
+      <div class="flex items-center justify-between border-b-2 border-art-charcoal p-5 bg-white">
+        <div class="flex items-center gap-2">
+          <i data-lucide="shopping-bag" class="text-art-red stroke-[2.5]"></i>
+          <h2 class="text-xs font-black uppercase text-art-charcoal font-serif">Your Shopping Cart</h2>
+          <span id="cart-count-bubble" class="rounded border border-art-charcoal bg-art-yellow px-2 py-0.5 text-[10px] font-black text-art-charcoal shadow-[1px_1px_0px_#2D2926]">0</span>
+        </div>
+        <button onclick="toggleCart(false)" class="rounded-lg p-1.5 text-slate-500 hover:bg-slate-100 border-2 border-transparent hover:border-art-charcoal transition-all">
+          <i data-lucide="x" class="w-4 h-4 text-art-charcoal"></i>
+        </button>
+      </div>
+
+      <!-- Items scroll container -->
+      <div id="cart-drawer-items" class="flex-1 overflow-y-auto p-4 space-y-4">
+        <!-- JS lists items -->
+      </div>
+
+      <!-- Coupons Block -->
+      <div class="border-t-2 border-dashed border-art-charcoal/20 bg-art-yellow/5 p-4">
+        <div class="flex gap-2">
+          <div class="relative flex-1">
+            <i data-lucide="tag" class="absolute left-3 top-1/2 -translate-y-1/2 text-art-charcoal w-3.5 h-3.5"></i>
+            <input id="coupon-input" type="text" placeholder="COUPON CODE" class="w-full rounded-lg border-2 border-art-charcoal bg-white py-1.5 pl-8 pr-3 text-[10px] uppercase font-black text-art-charcoal focus:outline-hidden" />
+          </div>
+          <button onclick="applyCoupon()" class="rounded-lg border-2 border-art-charcoal bg-art-charcoal text-white px-4 py-1 text-xs font-black hover:bg-slate-800">Apply</button>
+        </div>
+        <p id="coupon-alert" class="mt-1.5 text-[9px] font-bold hidden"></p>
+        <div id="coupon-hints" class="mt-2.5 flex items-center gap-2 overflow-x-auto text-[9px] font-black tracking-wide scrollbar-none">
+          <span class="text-slate-400">COUPONS:</span>
+          <button onclick="prefillCoupon('PRISHA10')" class="shrink-0 bg-white border border-art-charcoal px-2 py-0.5 rounded text-art-charcoal">PRISHA10</button>
+          <button onclick="prefillCoupon('BUDGET50')" class="shrink-0 bg-white border border-art-charcoal px-2 py-0.5 rounded text-art-charcoal">BUDGET50</button>
+        </div>
+      </div>
+
+      <!-- Financial calculations block -->
+      <div class="border-t-2 border-art-charcoal bg-white p-5 space-y-3">
+        <div class="space-y-1.5 text-xs font-bold text-slate-600">
+          <div class="flex justify-between">
+            <span>Items Subtotal</span>
+            <span id="cart-subtotal" class="text-art-charcoal">₹0</span>
+          </div>
+          <div class="flex justify-between items-center">
+            <span>Delivery Fee</span>
+            <span id="cart-shipping" class="text-art-charcoal">₹0</span>
+          </div>
+          <div id="cart-discount-row" class="hidden flex justify-between text-art-red font-black">
+            <span id="cart-discount-label">Coupon Code</span>
+            <span id="cart-discount-val">-₹0</span>
+          </div>
+        </div>
+        <div class="border-t-2 border-dashed border-art-charcoal/20 pt-2 flex justify-between items-baseline select-none">
+          <span class="text-xs font-black text-art-charcoal font-serif">Total Payable</span>
+          <span id="cart-total" class="text-lg font-black text-art-red">₹0</span>
+        </div>
+        <button onclick="openCheckout()" class="flex w-full items-center justify-center gap-2 rounded-lg border-2 border-art-charcoal bg-art-gold hover:bg-art-yellow py-3 text-xs font-black text-art-charcoal shadow-[3px_3px_0px_#2D2926] active:translate-y-0.5 active:shadow-none transition-all mt-2 uppercase tracking-wider">
+          <span>Secure Safe Checkout</span>
+          <i data-lucide="arrow-right" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- CHECKOUT MODAL POPUP -->
+  <div id="checkout-modal-overlay" class="hidden fixed inset-0 z-55 bg-slate-950/40 backdrop-blur-3xs flex items-center justify-center p-4">
+    <div onclick="closeCheckout()" class="absolute inset-0"></div>
+    <div class="relative z-10 w-full max-w-2xl overflow-hidden rounded-2xl border-4 border-art-charcoal bg-art-cream shadow-[6px_6px_0px_#2D2926] animate-fadeIn">
+      
+      <!-- Close button -->
+      <button onclick="closeCheckout()" id="btn-close-checkout-modal" class="absolute top-4 right-4 text-slate-500 hover:text-art-charcoal rounded border-2 border-transparent hover:border-art-charcoal bg-white p-1 z-20">
+        <i data-lucide="x" class="w-4 h-4"></i>
+      </button>
+
+      <!-- STEP 1: FORM DETAILS -->
+      <div id="checkout-step-details" class="flex flex-col h-[85vh] max-h-[600px]">
+        <div class="border-b-2 border-art-charcoal p-5 bg-white select-none">
+          <h2 class="text-xs font-black text-art-charcoal uppercase tracking-tight font-serif">Safe Secure Checkout Node</h2>
+          <p class="text-[9px] text-slate-500 font-extrabold uppercase mt-1">Verify shipping coordinates to authorize instant folk craft dispatch</p>
+        </div>
+
+        <form onsubmit="submitOrder(event)" class="flex-1 overflow-y-auto p-5 md:p-6 space-y-4">
+          <div>
+            <h3 class="text-[9px] font-black uppercase text-slate-400 border-b border-art-charcoal/20 pb-1 mb-3">1. Contact Information</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+              <div>
+                <label class="block text-[9px] font-black uppercase text-art-charcoal mb-1">YOUR FULL NAME</label>
+                <input id="form-fullname" type="text" required placeholder="e.g. Priyanshu Sharma" class="w-full rounded-lg border-2 border-art-charcoal bg-white py-1.5 px-3 text-xs font-bold text-art-charcoal focus:outline-hidden" />
+              </div>
+              <div>
+                <label class="block text-[9px] font-black uppercase text-art-charcoal mb-1">EMAIL ADDRESS</label>
+                <input id="form-email" type="email" required placeholder="e.g. priyanshu@gmail.com" class="w-full rounded-lg border-2 border-art-charcoal bg-white py-1.5 px-3 text-xs font-bold text-art-charcoal focus:outline-hidden" />
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <h3 class="text-[9px] font-black uppercase text-slate-400 border-b border-art-charcoal/20 pb-1 mb-3">2. Detailed Dispatch Coordinates</h3>
+            <div class="space-y-3">
+              <div>
+                <label class="block text-[9px] font-black uppercase text-art-charcoal mb-1">DETAILED STREET ADDRESS</label>
+                <input id="form-address" type="text" required placeholder="Apartment, Street name, Landmark, Colony" class="w-full rounded-lg border-2 border-art-charcoal bg-white py-1.5 px-3 text-xs font-bold text-art-charcoal focus:outline-hidden" />
+              </div>
+              <div class="grid grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-[9px] font-black uppercase text-art-charcoal mb-1">CITY / STATE</label>
+                  <input id="form-city" type="text" required placeholder="e.g. New Delhi" class="w-full rounded-lg border-2 border-art-charcoal bg-white py-1.5 px-3 text-xs font-bold text-art-charcoal focus:outline-hidden" />
+                </div>
+                <div>
+                  <label class="block text-[9px] font-black uppercase text-art-charcoal mb-1">PIN ZIP CODE</label>
+                  <input id="form-zip" type="text" required pattern="[0-9]{6}" placeholder="e.g. 110001" class="w-full rounded-lg border-2 border-art-charcoal bg-white py-1.5 px-3 text-xs font-bold text-art-charcoal focus:outline-hidden" />
+                </div>
+              </div>
+              <div>
+                <label class="block text-[9px] font-black uppercase text-art-charcoal mb-1">MOBILE CONTACT PHONE</label>
+                <input id="form-phone" type="tel" required pattern="[0-9]{10}" placeholder="e.g. 9876543210" class="w-full rounded-lg border-2 border-art-charcoal bg-white py-1.5 px-3 text-xs font-bold text-art-charcoal focus:outline-hidden" />
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <h3 class="text-[9px] font-black uppercase text-slate-400 border-b border-art-charcoal/20 pb-1 mb-3">3. Authorize Gateway Payment Mode</h3>
+            <div class="grid grid-cols-3 gap-3 font-semibold select-none">
+              <button type="button" onclick="setPaymentMethod('cod')" id="btn-pay-cod" class="pay-method-btn flex flex-col items-center justify-center rounded-xl p-2.5 border-2 border-art-charcoal bg-art-yellow shadow-[2px_2px_0px_#2D2926]">
+                <i data-lucide="truck" class="w-5 h-5 text-art-charcoal"></i>
+                <span class="mt-1 text-[9px] font-black uppercase">COD Pay</span>
+                <span class="text-[7px] bg-art-green border border-art-charcoal text-art-charcoal font-black px-1 rounded shadow-[0.5px_0.5px_0px_#2D2926] mt-0.5">POPULAR</span>
+              </button>
+              <button type="button" onclick="setPaymentMethod('upi')" id="btn-pay-upi" class="pay-method-btn flex flex-col items-center justify-center rounded-xl p-2.5 border-2 border-art-charcoal/30 bg-white">
+                <i data-lucide="landmark" class="w-5 h-5 text-slate-400"></i>
+                <span class="mt-1 text-[9px] font-bold uppercase text-slate-500">Scan UPI</span>
+              </button>
+              <button type="button" onclick="setPaymentMethod('card')" id="btn-pay-card" class="pay-method-btn flex flex-col items-center justify-center rounded-xl p-2.5 border-2 border-art-charcoal/30 bg-white">
+                <i data-lucide="credit-card" class="w-5 h-5 text-slate-400"></i>
+                <span class="mt-1 text-[9px] font-bold uppercase text-slate-500">Card OTP</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Sticky calculations strip -->
+          <div class="border-t-2 border-art-charcoal pt-4 flex items-center justify-between">
+            <div class="flex flex-col">
+              <span class="text-[8px] font-black text-slate-500 uppercase">Grand Payable Order Total</span>
+              <span id="checkout-payable-total" class="text-base font-black text-art-charcoal">₹0</span>
+            </div>
+            <button type="submit" class="flex items-center gap-1.5 rounded-lg border-2 border-art-charcoal bg-art-gold px-5 py-2.5 text-xs font-black text-art-charcoal shadow-[3px_3px_0px_#2D2926]">
+              <span>Deploy Order</span>
+              <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- STEP 2: PROCESSING INVENTORY -->
+      <div id="checkout-step-processing" class="hidden flex flex-col items-center justify-center py-20 px-8 text-center bg-white">
+        <div class="relative flex h-16 w-16 items-center justify-center rounded-xl border-4 border-art-charcoal bg-art-yellow shadow-[4px_4px_0px_#2D2926] animate-bounce">
+          <i data-lucide="loader-2" class="w-8 h-8 text-art-charcoal animate-spin stroke-[2.5]"></i>
+        </div>
+        <h3 class="mt-6 text-sm font-black text-art-charcoal font-serif">Re-validating Folk Cooperative Inventories...</h3>
+        <p class="mt-2.5 max-w-sm text-xs text-slate-500 font-semibold leading-relaxed">Verifying genuine handloom yarn stocks, securing dispatch channels, and applying coupon saves...</p>
+        <div class="mt-6 text-[8px] font-black text-art-charcoal bg-art-cream border border-art-charcoal/40 px-3 py-1 uppercase rounded tracking-wider">PCI-DSS SECURED GATEWAY NODE</div>
+      </div>
+
+      <!-- STEP 3: ORDER CHECKOUT CONGRATULATIONS -->
+      <div id="checkout-step-success" class="hidden flex flex-col max-h-[85vh] overflow-y-auto bg-white">
+        <div class="flex flex-col items-center text-center p-8 bg-art-green/10 border-b-2 border-art-charcoal select-none">
+          <div class="flex h-12 w-12 items-center justify-center rounded-lg border-2 border-art-charcoal bg-art-green text-art-charcoal shadow-[2px_2px_0px_#2D2926]">
+            <i data-lucide="check-circle" class="w-6 h-6 stroke-[2.5]"></i>
+          </div>
+          <h2 class="mt-4 text-sm font-black text-art-charcoal font-serif uppercase">Aesthetic Order Placed Successfully!</h2>
+          <p class="mt-1.5 text-3xs text-slate-500 max-w-xs font-semibold">Your folk craft selection, divine carvings, or fresh snacks are packaged right away.</p>
+        </div>
+
+        <div id="checkout-success-invoice-box" class="p-5 space-y-4 text-xs bg-art-cream/40">
+          <!-- Dynamic receipt invoice invoice -->
+        </div>
+
+        <div class="p-5 border-t-2 border-art-charcoal flex justify-center bg-white">
+          <button onclick="closeCheckout(); switchTab('orders');" class="flex items-center gap-1.5 rounded-lg border-2 border-art-charcoal bg-art-gold px-8 py-2.5 text-xs font-black text-art-charcoal shadow-[3px_3px_0px_#2D2926]">
+            <i data-lucide="sparkles" class="w-3.5 h-3.5 stroke-[2.5]"></i>
+            <span>Inspect My Order Trackers</span>
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- PRODUCT DESCRIPTION SPEC MODAL -->
+  <div id="product-modal-overlay" class="hidden fixed inset-0 z-50 bg-slate-950/40 backdrop-blur-3xs flex items-center justify-center p-4">
+    <div onclick="closeProductModal()" class="absolute inset-0"></div>
+    <div class="relative z-10 flex h-[90vh] max-h-[640px] w-full max-w-4xl flex-col md:flex-row overflow-hidden rounded-2xl border-4 border-art-charcoal bg-art-cream shadow-[6px_6px_0px_#2D2926]">
+      
+      <!-- Close Trigger -->
+      <button onclick="closeProductModal()" class="absolute top-4 right-4 z-20 flex h-8 w-8 items-center justify-center rounded border-2 border-art-charcoal bg-white text-art-charcoal shadow-[1px_1px_0px_#2D2926] hover:bg-art-yellow transition-transform">
+        <i data-lucide="x" class="w-4 h-4 text-art-charcoal stroke-[2.5]"></i>
+      </button>
+
+      <!-- Left Image -->
+      <div class="relative w-full md:w-1/2 bg-slate-100 border-b-2 md:border-b-0 md:border-r-2 border-art-charcoal h-1/2 md:h-full">
+        <img id="modal-product-image" src="" alt="Product view" class="h-full w-full object-cover select-none" />
+        <div id="modal-discount-tag" class="absolute top-4 left-4 hidden items-center gap-1 rounded border-2 border-art-charcoal bg-art-red px-3 py-1 text-[10px] font-black uppercase text-white shadow-[2px_2px_0px_#2D2926]">
+          <i data-lucide="percent" class="w-3 h-3 stroke-[2.5]"></i>
+          <span id="modal-discount-savings">Savings</span>
+        </div>
+      </div>
+
+      <!-- Right detail specifications -->
+      <div class="flex w-full md:w-1/2 flex-col overflow-y-auto p-5 md:p-7 h-1/2 md:h-full">
+        <div class="flex items-center justify-between">
+          <span id="modal-category-badge" class="text-[9px] font-black uppercase text-slate-500 bg-white border border-art-charcoal/20 px-2 py-0.5 rounded">Category</span>
+          <span id="modal-stock-badge" class="text-[9px] font-black px-2 py-0.5 rounded border border-art-charcoal uppercase tracking-wide">Stock</span>
+        </div>
+
+        <h2 id="modal-product-name" class="mt-3 text-lg md:text-xl font-black text-art-charcoal font-serif tracking-tight">Name</h2>
+        
+        <div class="mt-2.5 flex items-center gap-3">
+          <div class="flex items-center text-art-yellow" id="modal-stars-container">
+            <!-- Stars JS -->
+          </div>
+          <span class="text-slate-300">|</span>
+          <span id="modal-reviews-count" class="text-[9px] text-slate-500 font-extrabold uppercase tracking-wide">Reviews</span>
+        </div>
+
+        <div class="mt-4 rounded-xl bg-white p-3.5 border-2 border-art-charcoal shadow-[3px_3px_0px_#2D2926]">
+          <div class="flex items-baseline gap-2">
+            <span id="modal-price-current" class="text-2xl font-black text-art-charcoal font-serif">₹0</span>
+            <span id="modal-price-original" class="text-xs text-slate-400 font-bold line-through hidden">₹0</span>
+            <span id="modal-price-save" class="hidden text-[9px] font-black text-art-charcoal bg-art-yellow border border-art-charcoal rounded px-1.5 py-0.5 shadow-[1px_1px_0px_#2D2926] uppercase">Save</span>
+          </div>
+          <p class="text-[8px] text-slate-400 font-black uppercase tracking-wider mt-1.5 leading-none">* Guaranteed direct-cooperative lowest pricing. Tax inclusive.</p>
+        </div>
+
+        <div class="mt-4">
+          <h4 class="text-[9px] font-black uppercase text-slate-400 font-serif border-b border-art-charcoal/15 pb-0.5">Description</h4>
+          <p id="modal-product-desc" class="mt-1.5 text-xs text-slate-600 font-semibold leading-relaxed">Description body...</p>
+        </div>
+
+        <div class="mt-4">
+          <h4 class="text-[9px] font-black uppercase text-slate-400 font-serif border-b border-art-charcoal/15 pb-0.5">Key Features</h4>
+          <ul id="modal-product-features" class="mt-1.5 space-y-1">
+            <!-- Features list -->
+          </ul>
+        </div>
+
+        <!-- Trust badges -->
+        <div class="mt-5 grid grid-cols-3 gap-1.5 border-y-2 border-dashed border-art-charcoal/20 py-2 text-center text-[8px] font-bold">
+          <div><i data-lucide="truck" class="w-4 h-4 mx-auto text-art-charcoal"></i><span class="block mt-0.5 uppercase text-art-charcoal leading-none font-black">Free Shipping</span><span class="text-[7px] text-slate-400 uppercase">ON ₹299+ ORDER</span></div>
+          <div><i data-lucide="shield-check" class="w-4 h-4 mx-auto text-art-charcoal"></i><span class="block mt-0.5 uppercase text-art-charcoal leading-none font-black">100% Genuine</span><span class="text-[7px] text-slate-400 uppercase">DIRECT WEAVERS</span></div>
+          <div><i data-lucide="refresh-cw" class="w-4 h-4 mx-auto text-art-charcoal"></i><span class="block mt-0.5 uppercase text-art-charcoal leading-none font-black">Easy Returns</span><span class="text-[7px] text-slate-400 uppercase">NO ISSUES ASKED</span></div>
+        </div>
+
+        <!-- Purchase Action controllers -->
+        <div class="mt-5 flex flex-col gap-3 sm:flex-row sm:items-center">
+          <div class="flex items-center rounded-lg border-2 border-art-charcoal p-0.5 bg-white font-black select-none">
+            <button onclick="adjustModalQty(-1)" class="flex h-7 w-7 items-center justify-center text-art-charcoal hover:bg-slate-100 font-black">-</button>
+            <span id="modal-qty-display" class="w-9 text-center text-xs font-black text-art-charcoal">1</span>
+            <button onclick="adjustModalQty(1)" class="flex h-7 w-7 items-center justify-center text-art-charcoal hover:bg-slate-100 font-black">+</button>
+          </div>
+          <button id="modal-add-cart-btn" onclick="addModalProductToCart()" class="flex-1 flex items-center justify-center gap-2 rounded-lg border-2 border-art-charcoal bg-art-gold text-art-charcoal py-2.5 text-xs font-black shadow-[3px_3px_0px_#2D2926] active:translate-y-0.5 active:shadow-none uppercase">
+            <i data-lucide="shopping-cart" class="w-4 h-4"></i> Add Pack
+          </button>
+          <button id="modal-wishlist-toggle-btn" onclick="toggleModalProductWishlist()" class="flex h-10 w-10 items-center justify-center rounded-lg border-2 border-art-charcoal bg-white shadow-[2px_2px_0px_#2D2926] shrink-0">
+            <i data-lucide="heart" class="w-4 h-5 text-art-charcoal"></i>
+          </button>
+        </div>
+
+        <!-- Simulated Activity Reviews -->
+        <div class="mt-6 border-t-2 border-dashed border-art-charcoal/20 pt-4">
+          <h4 class="text-[9px] font-black uppercase text-slate-400 font-serif mb-3">Recent Customer Activity</h4>
+          <div id="modal-reviews-list" class="space-y-3">
+            <!-- Reviews JS -->
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="mt-auto border-t-4 border-art-charcoal bg-white py-6 select-none text-center text-xs font-bold">
+    <div class="mx-auto max-w-7xl px-4 md:px-6 flex flex-col items-center justify-between gap-4 md:flex-row">
+      <div class="text-left">
+        <p class="font-serif text-art-charcoal font-black text-sm">Prisha Budget Store</p>
+        <p class="text-[10px] text-slate-400 uppercase mt-1">Aesthetic Rural Weaves, Fresh Snacks & Devotion Statues • Built 100% Static</p>
+      </div>
+      <div class="flex gap-4 uppercase text-[10px] tracking-wider font-extrabold text-slate-500">
+        <a href="#" class="hover:text-art-pink">Returns Policy</a>
+        <span>•</span>
+        <a href="#" class="hover:text-art-pink">Privacy Terms</a>
+        <span>•</span>
+        <a href="#" class="hover:text-art-pink">PCI Compliance</a>
+      </div>
+      <div>
+        <p class="text-[9px] text-slate-400 font-mono">UTC TIMESTAMP: 2026-06-12 — SSL HIGH INTEGRITY SECURED</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // --- DATABASE --
+    const PRODUCTS = [
+      { id: 'stat-01', name: 'Aesthetic Linen Hardcover Journal', category: 'stationery', price: 349, originalPrice: 499, rating: 4.8, reviewCount: 142, image: 'https://images.unsplash.com/photo-1531346878377-a5be20888e57?auto=format&fit=crop&w=600&q=80', description: 'Premium linen-bound dotted journal carrying acid-free ink proof papers. Perfect for aesthetic journaling.', features: ['100 GSM premium white papers', 'Lay-flat 180 degree binding', 'Hardcover textile linen', 'Ribbon index bookmark tags'], stock: 25, tags: ['Aesthetic', 'Journal', 'Scribble'] },
+      { id: 'stat-02', name: '12-Color Pastel Dual-Tip Brush Pens', category: 'stationery', price: 299, originalPrice: 399, rating: 4.6, reviewCount: 94, image: 'https://images.unsplash.com/photo-1583485088034-697b5bc54ccd?auto=format&fit=crop&w=600&q=80', description: 'Calligraphy double-tip pens featuring wide elastic nylon brush tips on one end and 0.4mm micro fine liners on the other.', features: ['Water-based non-toxic pigment inks', '12 professional color sets', 'Excellent for script writing & painting'], stock: 40, tags: ['Pens', 'Calligraphy'] },
+      { id: 'stat-03', name: 'Macaron Sticky Notes & Index Ribbon Tabs Unit', category: 'stationery', price: 119, originalPrice: 199, rating: 4.5, reviewCount: 68, image: 'https://images.unsplash.com/photo-1586075010923-2dd4570fb338?auto=format&fit=crop&w=600&q=80', description: 'Complete organization bundle containing square pastel adhesive notes matched with translucent tracking tabs.', features: ['Removable easy adhesive coatings', 'Write proof texture', 'Total 600 pieces packaging'], stock: 120, tags: ['Sticky Bookmarks', 'Aesthetic'] },
+      { id: 'stat-04', name: 'Multi-Compartment Canvas Pencil Case', category: 'stationery', price: 189, originalPrice: 299, rating: 4.7, reviewCount: 81, image: 'https://images.unsplash.com/photo-1518156677180-95a2893f3e9f?auto=format&fit=crop&w=600&q=80', description: 'Store your premium tools in style. Formed from dusty heavy organic handloom visual canvas frames.', features: ['Holds 50 pens smoothly', 'Double mesh separator pockets', 'Industrial slider zippers'], stock: 35, tags: ['Organizer', 'Canvas'] },
+      { id: 'stat-05', name: 'Retro Vintage Sticker Set (100 Pcs)', category: 'stationery', price: 149, originalPrice: 249, rating: 4.9, reviewCount: 205, image: 'https://images.unsplash.com/photo-1513542789411-b6a5d4f31634?auto=format&fit=crop&w=600&q=80', description: 'Beautiful water-resistant retro vinyl sticky decals representing botanical, astronomy, and planetary icons.', features: ['Zero adhesive smudge on removal', 'Waterproof coating', 'No replicas inside set'], stock: 80, tags: ['Decals', 'Botanical'] },
+      { id: 'diy-01', name: 'Macrame Plant Hanger DIY Craft Box', category: 'diy', price: 399, originalPrice: 599, rating: 4.8, reviewCount: 112, image: 'https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?auto=format&fit=crop&w=600&q=80', description: 'Create three bohemian plant container hangers. A perfect relaxing therapeutic art kit.', features: ['100 meters organic organic thread cord', 'Natural oak wooden hanging ring blocks', 'Beaded wooden spacers included'], stock: 18, tags: ['Weaving', 'Boho'] },
+      { id: 'diy-02', name: 'Starry Night Paint-by-Numbers Canvas Suite', category: 'diy', price: 499, originalPrice: 799, rating: 4.7, reviewCount: 79, image: 'https://images.unsplash.com/photo-1579783902614-a3fb3927b6a5?auto=format&fit=crop&w=600&q=80', description: 'Paint a beautiful Vincent Van Gogh styled canvas easily using clear guides.', features: ['Pre-framed stretched linen canvas', 'Set of pigment acrylic pigments', '3 Varied nylon applicator brushes'], stock: 15, tags: ['Aesthetic Acrylics', 'Home Decor'] },
+      { id: 'diy-03', name: 'Handcrafted Mosaic Glass Coaster Kit', category: 'diy', price: 329, originalPrice: 499, rating: 4.6, reviewCount: 52, image: 'https://images.unsplash.com/photo-1526304640581-d334cdbbf45e?auto=format&fit=crop&w=600&q=80', description: 'Assemble four outstanding mosaic glass coasters to style study tables.', features: ['Bamboo container template outlines', 'Assorted smooth colored tile minerals', 'Porous cement plaster grouting mix'], stock: 22, tags: ['Coaster', 'Tiling'] },
+      { id: 'diy-04', name: 'Meadow Scented Herb Soy Candle Maker', category: 'diy', price: 449, originalPrice: 599, rating: 4.9, reviewCount: 61, image: 'https://images.unsplash.com/photo-1603006905003-be475563bc59?auto=format&fit=crop&w=600&q=80', description: 'Pour and package two custom aromatherapy amber jar soy wax candles detailed with dried flowers.', features: ['Clean organic clean soy wax chips', 'Assorted real lavender, rose petals', 'Lavender organic extract aroma oil'], stock: 12, tags: ['Wax Pouring', 'Pooja Vibe'] },
+      { id: 'diy-05', name: 'Boho Dreamcatcher DIY Thread Craft Kit', category: 'diy', price: 249, originalPrice: 349, rating: 4.5, reviewCount: 43, image: 'https://images.unsplash.com/photo-1508214751196-bcfd4ca60f91?auto=format&fit=crop&w=600&q=80', description: 'Assemble a charming pastel dreamcatcher using colorful feathers and lace strings.', features: ['Circular iron frame loop', 'Multicolor knitting threads', 'Natural plumes and beads'], stock: 30, tags: ['Hanger', 'Feathers'] },
+      { id: 'snack-01', name: 'Premium Smoky Masala Roasted Makhana', category: 'snacks', price: 139, originalPrice: 199, rating: 4.8, reviewCount: 310, image: 'https://images.unsplash.com/photo-1600189191732-c1a1205391c4?auto=format&fit=crop&w=600&q=80', description: 'Crispy popped lotus seeds spice dry roasted with pounded tikka masala spice dust.', features: ['High fiber & zero oil roasted recipe', 'Rich calcium mineral elements', 'Guilt-free munching pack'], stock: 65, tags: ['Spicy Makhana', 'Low Fats'] },
+      { id: 'snack-02', name: 'Kerala Pepper Crispy Banana Chips', category: 'snacks', price: 119, originalPrice: 169, rating: 4.7, reviewCount: 185, image: 'https://images.unsplash.com/photo-1627308595229-7830a5c91f9f?auto=format&fit=crop&w=600&q=80', description: 'Wavy sliced banana gold rounds sourced directly from Kerala farms, fried in pure coconut oil.', features: ['Direct orchard harvests sourcing', 'Zero added artificial coloring elements', 'Slightly salted cracked pepper dust'], stock: 50, tags: ['Crispy Pepper', 'Authentic'] },
+      { id: 'snack-03', name: 'Slow Roasted Masala Cashew Nuts', category: 'snacks', price: 249, originalPrice: 349, rating: 4.9, reviewCount: 153, image: 'https://images.unsplash.com/photo-1536511153574-00acb137d91a?auto=format&fit=crop&w=600&q=80', description: 'Premium cashew treats carefully dry roasted and layered with hing and pink Himalayan rock salt.', features: ['100% dry baked with zero edible oil coatings', 'Loaded with rich heart-healthy minerals', 'Packaged inside vacuum structural tins'], stock: 45, tags: ['Cashews', 'Savory'] },
+      { id: 'snack-04', name: 'Alphonso Tangy Spicy Mango Bites', category: 'snacks', price: 79, originalPrice: 119, rating: 4.6, reviewCount: 92, image: 'https://images.unsplash.com/photo-1505576399279-565b52d4ac71?auto=format&fit=crop&w=600&q=80', description: 'Digestive Alphonso mango leather jellies with black salt powder. Sour, sweet and nostalgic.', features: ['70% pure organic mango pulp core', 'Free from animal gelatin elements', 'Convenient standalone pouches'], stock: 90, tags: ['Mango Bites', 'Digestive text'] },
+      { id: 'snack-05', name: 'Gold Baked Multi-Grain Choco Crunch', category: 'snacks', price: 159, originalPrice: 229, rating: 4.6, reviewCount: 78, image: 'https://images.unsplash.com/photo-1499636136210-6f4ee915583e?auto=format&fit=crop&w=600&q=80', description: 'Crunchy cookie bites prepared with ragi, oats, and whole wheat, loaded with chocolate core flows.', features: ['Rich organic ragi grain fibers', 'Low brown molasses sugar ratios', 'Gushy rich cocoa interior'], stock: 35, tags: ['Choco Delights', 'Multi-grain'] },
+      { id: 'god-01', name: 'Antiques Finished Solid Brass Ganesha', category: 'hindu-gods', subCategory: 'statue', price: 499, originalPrice: 899, rating: 4.9, reviewCount: 382, image: 'https://images.unsplash.com/photo-1561054790-237c1543b593?auto=format&fit=crop&w=600&q=80', description: 'Spectacular Lord Ganesha brass idol sitting in deep blessings gesture, holding divine sweets.', features: ['Solid heavyweight brass composition', 'Finished with exquisite anti-corrosion dark coatings', 'Ideal size for student desks or study shelves'], stock: 12, tags: ['Brass Ganesha', 'Divine energy'] },
+      { id: 'god-02', name: 'Radha Krishna Folk Acrylic Painting', category: 'hindu-gods', subCategory: 'painting', price: 799, originalPrice: 1499, rating: 4.8, reviewCount: 95, image: 'https://images.unsplash.com/photo-1601662528567-526cd06f6582?auto=format&fit=crop&w=600&q=80', description: 'Warm handmade representation showing the divine sweethearts under glowing midnight stars.', features: ['Premium acrylic pigments used on organic board', 'Protected using premium artist varnish layers', 'Includes pre-drilled solid wood borders'], stock: 8, tags: ['Folk Wall-Art', 'Pooja Area'] },
+      { id: 'god-03', name: 'Sandstone Meditation Adiyogi Shiva Statue', category: 'hindu-gods', subCategory: 'statue', price: 389, originalPrice: 599, rating: 4.7, reviewCount: 164, image: 'https://images.unsplash.com/photo-1609137144814-7221bf63a9af?auto=format&fit=crop&w=600&q=80', description: 'Adverse sandstone textured miniature showing Shiva in static deep meditation yoga pose.', features: ['Sandstone minerals compound structure', 'Highly heat & rain resistant outdoors', 'Perfect for study desks or zen spaces'], stock: 14, tags: ['Sandstone Shiva', 'Zen Meditation'] },
+      { id: 'god-04', name: 'Foil Traditional Tanjore Saraswati Art', category: 'hindu-gods', subCategory: 'painting', price: 899, originalPrice: 1799, rating: 4.9, reviewCount: 110, image: 'https://images.unsplash.com/photo-1579783900882-c0d3dad7b119?auto=format&fit=crop&w=600&q=80', description: 'Goddess of music and Wisdom Tanjore painting embellished with luxury simulated gold foil highlights.', features: ['Genuine heavy foil plating accents', 'Traditional deep teakwood square frames', 'Shatter-proof glass cover'], stock: 6, tags: ['Wisdom', 'Gold Foil Leaf', 'Saraswati', 'Framed Art'] },
+      { id: 'god-05', name: 'Terracotta Handpainted Laxmi Ganesha Duo', category: 'hindu-gods', subCategory: 'statue', price: 299, originalPrice: 449, rating: 4.8, reviewCount: 121, image: 'https://images.unsplash.com/photo-1582213782179-e0d53f98f2ca?auto=format&fit=crop&w=600&q=80', description: 'Set of two auspicious baked earthy Ganga clay sculptures decorated with colors by potters.', features: ['Extracted baked local river clays', 'Accented with hand-carved floral marks', 'Excellent car desk protection charm'], stock: 20, tags: ['Lakshmi Ganesha', 'Eco Friendly', 'Vivid Clay'] },
+      { id: 'god-06', name: 'Brass Panchmukhi Hanuman Travel Talisman', category: 'hindu-gods', subCategory: 'statue', price: 349, originalPrice: 499, rating: 4.9, reviewCount: 220, image: 'https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=600&q=80', description: 'Miniature defensive Hanuman copper idol matched with small Hanuman Chalisa scriptures text.', features: ['Solid brass alloy pocket statue', 'Velvet carry-bag shield inclusion', 'Vivid miniature fonts readable text'], stock: 25, tags: ['Travel Talisman', 'Pocket Size'] }
+    ];
+
+    // --- REVIEWS LIST ---
+    const SIMULATED_REVIEWS = [
+      { name: "Aarav Sharma", rating: 5, date: "3 DAYS AGO", text: "Amazing build quality and finish. Feels really heavy and authentic. Strongly recommend!" },
+      { name: "Meera Patel", rating: 4, date: "2 WEEKS AGO", text: "Very prompt services under budget pricing. Packing was flawless and fully secured." }
+    ];
+
+    // --- STATE ENGINE ---
+    let state = {
+      cart: JSON.parse(localStorage.getItem('prisha_cart') || '[]'),
+      wishlist: JSON.parse(localStorage.getItem('prisha_wishlist') || '[]'),
+      orders: JSON.parse(localStorage.getItem('prisha_orders') || '[]'),
+      activeTab: 'shop',
+      category: 'all',
+      query: '',
+      sort: 'featured',
+      viewProduct: null,
+      coupon: null,
+      paymentMethod: 'cod',
+      modalQty: 1
+    };
+
+    // --- UTILITIES ---
+    function triggerToast(msg) {
+      const toast = document.getElementById('toast-notification');
+      document.getElementById('toast-message').innerText = msg;
+      toast.classList.remove('hidden');
+      setTimeout(() => toast.classList.add('hidden'), 3000);
+    }
+
+    function syncStorage() {
+      localStorage.setItem('prisha_cart', JSON.stringify(state.cart));
+      localStorage.setItem('prisha_wishlist', JSON.stringify(state.wishlist));
+      localStorage.setItem('prisha_orders', JSON.stringify(state.orders));
+      updateBadges();
+    }
+
+    function updateBadges() {
+      const wishBadge = document.getElementById('wishlist-count-badge');
+      if (state.wishlist.length > 0) {
+        wishBadge.innerText = state.wishlist.length;
+        wishBadge.classList.remove('hidden');
+      } else {
+        wishBadge.classList.add('hidden');
+      }
+
+      const cartTotalQty = state.cart.reduce((acc, c) => acc + c.quantity, 0);
+      const cartBadge = document.getElementById('cart-count-badge');
+      const cartDrawerBadge = document.getElementById('cart-count-bubble');
+      if (cartTotalQty > 0) {
+        cartBadge.innerText = cartTotalQty;
+        cartDrawerBadge.innerText = cartTotalQty;
+        cartBadge.classList.remove('hidden');
+      } else {
+        cartBadge.classList.add('hidden');
+        cartDrawerBadge.innerText = '0';
+      }
+    }
+
+    // --- WIDGET BUNDLE optimizer mapping ---
+    let bundleBudgetState = '600';
+    let bundleVibeState = 'art-study';
+
+    function setBundleBudget(val) {
+      bundleBudgetState = val;
+      document.querySelectorAll('.bundle-budget-btn').forEach(b => {
+        b.classList.remove('bg-art-charcoal', 'text-white', 'shadow-[2px_2px_0px_#E63946]');
+        b.classList.add('bg-white', 'text-art-charcoal', 'shadow-[2px_2px_0px_#2D2926]');
+      });
+      const activeBtn = document.getElementById(`btn-budget-${val}`);
+      activeBtn.classList.remove('bg-white', 'text-art-charcoal', 'shadow-[2px_2px_0px_#2D2926]');
+      activeBtn.classList.add('bg-art-charcoal', 'text-white', 'shadow-[2px_2px_0px_#E63946]');
+      calcBundleOutput();
+    }
+
+    function setBundleVibe(val) {
+      bundleVibeState = val;
+      document.querySelectorAll('.bundle-vibe-btn').forEach(b => {
+        b.classList.remove('bg-art-charcoal', 'text-white', 'shadow-[2px_2px_0px_#E63946]');
+        b.classList.add('bg-white', 'text-art-charcoal', 'shadow-[2px_2px_0px_#2D2926]');
+      });
+      const activeBtn = document.getElementById(`btn-vibe-${val}`);
+      activeBtn.classList.remove('bg-white', 'text-art-charcoal', 'shadow-[2px_2px_0px_#2D2926]');
+      activeBtn.classList.add('bg-art-charcoal', 'text-white', 'shadow-[2px_2px_0px_#E63946]');
+      calcBundleOutput();
+    }
+
+    const BUNDLES_MAP = {
+      '350-art-study': { title: 'Aesthetic Scribbles Match', items: ['stat-01', 'stat-03', 'snack-04'], price: 299, savings: 248, desc: 'Linen Bullet Diary combined with sticky organizers and Alphonso bits.' },
+      '350-sacred-spiritual': { title: 'Miniature Auspicious Shrine', items: ['god-05', 'stat-03'], price: 249, savings: 169, desc: 'Beautiful miniature Ganga Laxmi-Ganesha sculpture pair and notes.' },
+      '350-weekend-relax': { title: 'Cosy Dreamcatcher Setup', items: ['diy-05', 'snack-04'], price: 229, savings: 99, desc: 'Handweave a beautiful bedroom dreamcatcher with sweet mango bits.' },
+      '600-art-study': { title: 'Creative Sketching Arsenal', items: ['stat-01', 'stat-02', 'stat-03'], price: 499, savings: 268, desc: 'Hardcover journal, calligraph brush dual tips, and notes tabs accessory.' },
+      '600-sacred-spiritual': { title: 'Meditative Shrine Upgrade', items: ['god-03', 'stat-01', 'snack-01'], price: 549, savings: 328, desc: 'Ethereal Sandstone Shiva Adiyogi pose, writing diary and foxnuts.' },
+      '600-weekend-relax': { title: 'Scented Candle Maker Bundle', items: ['diy-03', 'diy-04'], price: 489, savings: 289, desc: 'Construct mosaic glass tiles and aromatic floral soy wax beeswax jars.' },
+      '1000-art-study': { title: 'Scholastic Creator Stationery locker', items: ['stat-01', 'stat-02', 'stat-04', 'snack-05'], price: 799, savings: 197, desc: 'Expert letterings kits, linen diary, dust canvas cover box, and cookies.' },
+      '1000-sacred-spiritual': { title: 'Devout Pooja Altar Ensemble', items: ['god-01', 'god-02', 'snack-03'], price: 899, savings: 648, desc: 'Heavy brass Lord Ganesha idol, folk Radha-Krishna frame canvas and cashews.' },
+      '1000-weekend-relax': { title: 'Holistic Crafting Weekend Pack', items: ['diy-01', 'diy-02', 'snack-01', 'snack-02'], price: 849, savings: 307, desc: 'Paint classic Starry starry sky canvas, weave macrame plants hangers and eat makhana banana chips.' }
+    };
+
+    function calcBundleOutput() {
+      const key = `${bundleBudgetState}-${bundleVibeState}`;
+      const bundle = BUNDLES_MAP[key];
+      const outcomeBox = document.getElementById('bundle-outcome-card');
+      if (!bundle) return;
+
+      let originalCost = bundle.items.reduce((acc, item) => {
+        const p = PRODUCTS.find(prod => prod.id === item);
+        return acc + (p ? p.price : 0);
+      }, 0);
+
+      outcomeBox.innerHTML = `
+        <div class="flex flex-col justify-between h-full">
+          <div>
+            <div class="flex items-center justify-between">
+              <span class="text-[9px] font-black bg-art-pink text-white px-1.5 py-0.5 rounded border border-art-charcoal uppercase tracking-wider">Optimized Match</span>
+              <span class="text-[10px] text-slate-400 font-bold line-through">₹${originalCost}</span>
+            </div>
+            <h4 class="mt-2 text-xs font-black text-art-charcoal font-serif tracking-tight">${bundle.title}</h4>
+            <p class="mt-1 text-[10px] text-slate-500 leading-normal italic">${bundle.desc}</p>
+          </div>
+          <div class="mt-4 pt-2.5 border-t border-dashed border-art-charcoal/20 flex items-center justify-between">
+            <div class="flex flex-col">
+              <span class="text-[8px] text-slate-400 font-bold uppercase leading-none">Price bundle</span>
+              <div class="flex items-baseline gap-1 mt-0.5">
+                <span class="text-xs font-black text-art-charcoal">₹${bundle.price}</span>
+                <span class="text-[7px] bg-art-green text-art-charcoal border border-art-charcoal font-black px-1 rounded uppercase">Save ₹${bundle.savings}</span>
+              </div>
+            </div>
+            <button onclick="addBundlePack('${key}')" class="rounded border-2 border-art-charcoal bg-art-gold hover:bg-art-yellow px-3 py-1 font-black text-[10px] shadow-[1.5px_1.5px_0px_#2D2926] uppercase active:translate-y-0.5 active:shadow-none transition-all">Add Bundle</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function addBundlePack(key) {
+      const bundle = BUNDLES_MAP[key];
+      if (!bundle) return;
+      let added = 0;
+      bundle.items.forEach(itemId => {
+        const product = PRODUCTS.find(p => p.id === itemId);
+        if (product && product.stock > 0) {
+          const exist = state.cart.find(c => c.product.id === product.id);
+          if (exist) {
+            exist.quantity = Math.min(product.stock, exist.quantity + 1);
+          } else {
+            state.cart.push({ product, quantity: 1 });
+          }
+          added++;
+        }
+      });
+      if (added > 0) {
+        state.coupon = { code: 'BUNDLE-MAGIC', amount: 50 };
+        syncStorage();
+        renderCartUI();
+        triggerToast(`Added optimized ${bundle.title}! Magic ₹50 Coupon loaded.`);
+      }
+    }
+
+    // --- TAB FLOW MANAGEMENT ---
+    function switchTab(tabId) {
+      state.activeTab = tabId;
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.classList.remove('bg-art-charcoal', 'border-art-charcoal', 'text-white', 'shadow-[2px_2px_0px_#E63946]');
+        btn.classList.add('bg-white', 'border-art-charcoal', 'text-art-charcoal', 'shadow-[2px_2px_0px_#2D2926]');
+      });
+      const activeBtn = document.getElementById(`btn-tab-${tabId}`);
+      activeBtn.classList.remove('bg-white', 'border-art-charcoal', 'text-art-charcoal', 'shadow-[2px_2px_0px_#2D2926]');
+      activeBtn.classList.add('bg-art-charcoal', 'border-art-charcoal', 'text-white', 'shadow-[2px_2px_0px_#E63946]');
+
+      // Panels visibility
+      const hero = document.getElementById('hero-panel');
+      const bundle = document.getElementById('bundle-builder-widget');
+      const catalog = document.getElementById('shop-catalog');
+      const wishlist = document.getElementById('wishlist-section');
+      const orders = document.getElementById('orders-section');
+
+      if (tabId === 'shop') {
+        hero.classList.remove('hidden');
+        bundle.classList.remove('hidden');
+        catalog.classList.remove('hidden');
+        wishlist.classList.add('hidden');
+        orders.classList.add('hidden');
+        renderCatalog();
+      } else if (tabId === 'wishlist') {
+        hero.classList.add('hidden');
+        bundle.classList.add('hidden');
+        catalog.classList.add('hidden');
+        wishlist.classList.remove('hidden');
+        orders.classList.add('hidden');
+        renderWishlistUI();
+      } else if (tabId === 'orders') {
+        hero.classList.add('hidden');
+        bundle.classList.add('hidden');
+        catalog.classList.add('hidden');
+        wishlist.classList.add('hidden');
+        orders.classList.remove('hidden');
+        renderOrdersUI();
+      }
+    }
+
+    // --- CATALOG LOGICS ---
+    function filterCategory(cat) {
+      state.category = cat;
+      document.querySelectorAll('.cat-btn').forEach(btn => {
+        btn.classList.remove('bg-art-gold');
+        btn.classList.add('bg-white');
+      });
+      document.getElementById(`cat-${cat}`).classList.remove('bg-white');
+      document.getElementById(`cat-${cat}`).classList.add('bg-art-gold');
+      renderCatalog();
+    }
+
+    function handleSearch(val) {
+      state.query = val;
+      renderCatalog();
+    }
+
+    function handleSort(val) {
+      state.sort = val;
+      renderCatalog();
+    }
+
+    function resetFilters() {
+      state.query = '';
+      state.category = 'all';
+      state.sort = 'featured';
+      document.getElementById('search-header-input').value = '';
+      document.getElementById('sort-picker').value = 'featured';
+      filterCategory('all');
+    }
+
+    // --- RENDER FUNCTIONS ---
+    function renderCatalog() {
+      let items = PRODUCTS.filter(p => {
+        const matchesCategory = state.category === 'all' || p.category === state.category;
+        const matchesQuery = p.name.toLowerCase().includes(state.query.toLowerCase()) ||
+                             p.description.toLowerCase().includes(state.query.toLowerCase()) ||
+                             p.tags.some(t => t.toLowerCase().includes(state.query.toLowerCase()));
+        return matchesCategory && matchesQuery;
+      });
+
+      if (state.sort === 'low-to-high') {
+        items.sort((a,b) => a.price - b.price);
+      } else if (state.sort === 'high-to-low') {
+        items.sort((a,b) => b.price - a.price);
+      } else if (state.sort === 'rating') {
+        items.sort((a,b) => b.rating - a.rating);
+      }
+
+      document.getElementById('results-count').innerText = `Showing ${items.length} unique treasures`;
+
+      const grid = document.getElementById('catalog-grid');
+      if (items.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-1 sm:col-span-2 md:col-span-3 lg:col-span-4 flex flex-col items-center justify-center p-12 text-center bg-white rounded-xl border-4 border-art-charcoal shadow-[6px_6px_0px_#2D2926]">
+            <div class="h-10 w-10 border-2 border-art-charcoal bg-art-cream rounded flex items-center justify-center shadow-[2px_2px_0px_#2D2926]"><i data-lucide="search" class="w-5 h-5 text-art-charcoal"></i></div>
+            <h4 class="text-xs font-black font-serif mt-3">No matching items located</h4>
+            <p class="text-[10px] text-slate-500 max-w-xs mt-1">Found nothing matching your details. Try checking spellings!</p>
+            <button onclick="resetFilters()" class="mt-4 rounded border-2 border-art-charcoal bg-art-pink px-3 py-1 font-black text-[10px] uppercase tracking-wider text-white shadow-[2px_2px_0px_#2D2926] active:translate-y-0.5 active:shadow-none transition-all">Clear Filters</button>
+          </div>
+        `;
+        lucide.createIcons();
+        return;
+      }
+
+      grid.innerHTML = items.map(p => {
+        const isWish = state.wishlist.some(w => w.id === p.id);
+        const discountPercent = p.originalPrice ? Math.round(((p.originalPrice - p.price)/p.originalPrice)*100) : 0;
+        return `
+          <div class="flex flex-col justify-between bg-white border-4 border-art-charcoal rounded-xl overflow-hidden p-3 shadow-[4px_4px_0px_#2D2926] hover:translate-y-[-2px] transition-transform">
+            <div class="relative h-44 rounded-lg overflow-hidden border-2 border-art-charcoal bg-slate-50 shrink-0">
+              <img src="${p.image}" alt="${p.name}" class="h-full w-full object-cover" />
+              <button onclick="toggleWish(${p.id === 'stat-01' ? "'stat-01'" : p.id === 'stat-02' ? "'stat-02'" : p.id === 'stat-03' ? "'stat-03'" : p.id === 'stat-04' ? "'stat-04'" : p.id === 'stat-05' ? "'stat-05'" : p.id === 'diy-01' ? "'diy-01'" : p.id === 'diy-02' ? "'diy-02'" : p.id === 'diy-03' ? "'diy-03'" : p.id === 'diy-04' ? "'diy-04'" : p.id === 'diy-05' ? "'diy-05'" : p.id === 'snack-01' ? "'snack-01'" : p.id === 'snack-02' ? "'snack-02'" : p.id === 'snack-03' ? "'snack-03'" : p.id === 'snack-04' ? "'snack-04'" : p.id === 'snack-05' ? "'snack-05'" : p.id === 'god-01' ? "'god-01'" : p.id === 'god-02' ? "'god-02'" : p.id === 'god-03' ? "'god-03'" : p.id === 'god-04' ? "'god-04'" : p.id === 'god-05' ? "'god-05'" : p.id === 'god-06' ? "'god-06'" : ""})" class="absolute top-2.5 right-2.5 h-8 w-8 flex items-center justify-center rounded-lg border-2 border-art-charcoal bg-white shadow-[1.5px_1.5px_0px_#2D2926] text-art-charcoal active:translate-y-0.5">
+                <i data-lucide="heart" class="w-4 h-4 ${isWish ? 'fill-art-red text-art-red' : ''}"></i>
+              </button>
+              ${discountPercent > 0 ? `<span class="absolute bottom-2.5 left-2.5 bg-art-red border-2 border-art-charcoal text-[8px] font-black uppercase text-white px-1.5 py-0.5 rounded shadow-[1.5px_1.5px_0px_#2D2926]">${discountPercent}% savings</span>` : ''}
+            </div>
+
+            <div class="mt-3 flex-1 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between text-[8px] uppercase tracking-wider font-extrabold text-slate-400">
+                  <span>${p.category === 'hindu-gods' ? 'Divine Deities' : p.category}</span>
+                  <span class="flex items-center gap-0.5 text-art-yellow"><i data-lucide="star" class="w-2.5 h-2.5 fill-art-yellow"></i>${p.rating}</span>
+                </div>
+                <h3 onclick="viewDetails('${p.id}')" class="mt-1 text-xs font-black text-art-charcoal font-serif hover:underline cursor-pointer leading-tight truncate-2-lines">${p.name}</h3>
+              </div>
+
+              <div class="mt-4 pt-3 border-t-2 border-dashed border-art-charcoal/10 flex items-center justify-between">
+                <div>
+                  <div class="flex items-baseline gap-1.5">
+                    <span class="text-xs font-black text-art-charcoal font-serif">₹${p.price}</span>
+                    ${p.originalPrice ? `<span class="text-[9px] text-slate-400 font-bold line-through">₹${p.originalPrice}</span>` : ''}
+                  </div>
+                  <span class="text-[8px] text-slate-500 font-bold uppercase block mt-0.5">${p.stock > 0 ? `In stock: ${p.stock}` : 'Out of stock'}</span>
+                </div>
+                <button onclick="addToCart('${p.id}')" class="flex h-8 w-8 items-center justify-center rounded-lg border-2 border-art-charcoal bg-art-yellow hover:bg-art-gold shadow-[2px_2px_0px_#2D2926] text-art-charcoal active:translate-y-0.5 active:shadow-none transition-all">
+                  <i data-lucide="shopping-cart" class="w-3.5 h-3.5"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+      lucide.createIcons();
+    }
+
+    function renderWishlistUI() {
+      const grid = document.getElementById('wishlist-grid');
+      if (state.wishlist.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-1 sm:col-span-2 lg:col-span-4 flex flex-col items-center justify-center p-12 text-center bg-white rounded-xl border-4 border-art-charcoal shadow-[6px_6px_0px_#2D2926]">
+            <div class="h-10 w-10 border-2 border-art-charcoal bg-art-pink/20 rounded flex items-center justify-center shadow-[2px_2px_0px_#2D2926]"><i data-lucide="heart" class="w-5 h-5 text-art-pink"></i></div>
+            <h4 class="text-xs font-black font-serif mt-3">Wishlist is empty</h4>
+            <p class="text-[10px] text-slate-500 max-w-xs mt-1">Select the heart icons on standard products to bookmark them.</p>
+            <button onclick="switchTab('shop')" class="mt-4 rounded border-2 border-art-charcoal bg-art-gold px-4 py-2 text-[10px] uppercase tracking-wider text-art-charcoal shadow-[2px_2px_0px_#2D2926] active:translate-y-0.5 transition-all">Explore Shop</button>
+          </div>
+        `;
+        lucide.createIcons();
+        return;
+      }
+      grid.innerHTML = state.wishlist.map(p => {
+        const isWish = true;
+        return `
+          <div class="flex flex-col justify-between bg-white border-4 border-art-charcoal rounded-xl overflow-hidden p-3 shadow-[4px_4px_0px_#2D2926]">
+            <div class="relative h-44 rounded-lg overflow-hidden border-2 border-art-charcoal bg-slate-50 shrink-0">
+              <img src="${p.image}" alt="${p.name}" class="h-full w-full object-cover" />
+              <button onclick="toggleWish('${p.id}')" class="absolute top-2.5 right-2.5 h-8 w-8 flex items-center justify-center rounded-lg border-2 border-art-charcoal bg-white shadow-[1.5px_1.5px_0px_#2D2926] text-art-charcoal">
+                <i data-lucide="x" class="w-4 h-4 text-art-red"></i>
+              </button>
+            </div>
+
+            <div class="mt-3 flex-1 flex flex-col justify-between">
+              <div>
+                <span class="text-[8px] uppercase tracking-wider font-extrabold text-slate-400">${p.category}</span>
+                <h3 onclick="viewDetails('${p.id}')" class="mt-1 text-xs font-black text-art-charcoal font-serif hover:underline cursor-pointer leading-tight truncate">${p.name}</h3>
+              </div>
+              <div class="mt-4 pt-3 border-t-2 border-dashed border-art-charcoal/10 flex items-center justify-between">
+                <span class="text-xs font-black text-art-charcoal font-serif">₹${p.price}</span>
+                <button onclick="addToCart('${p.id}')" class="flex h-8 w-8 items-center justify-center rounded-lg border-2 border-art-charcoal bg-art-yellow hover:bg-art-gold shadow-[2px_2px_0px_#2D2926] text-art-charcoal">
+                  <i data-lucide="shopping-cart" class="w-3.5 h-3.5"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+      lucide.createIcons();
+    }
+
+    function renderOrdersUI() {
+      const parent = document.getElementById('orders-list-container');
+      if (state.orders.length === 0) {
+        parent.innerHTML = `
+          <div class="flex flex-col items-center justify-center p-12 text-center bg-white rounded-xl border-4 border-art-charcoal shadow-[6px_6px_0px_#2D2926]">
+            <div class="h-10 w-10 border-2 border-art-charcoal bg-art-lightblue/20 rounded flex items-center justify-center shadow-[2px_2px_0px_#2D2926]"><i data-lucide="truck" class="w-5 h-5 text-art-charcoal"></i></div>
+            <h4 class="text-xs font-black font-serif mt-3">No orders found</h4>
+            <p class="text-[10px] text-slate-400 max-w-xs mt-1">You nested order histories are empty. Proceed to details form checkout.</p>
+          </div>
+        `;
+        lucide.createIcons();
+        return;
+      }
+      parent.innerHTML = state.orders.map(ord => `
+        <div class="rounded-xl border-4 border-art-charcoal bg-white p-5 md:p-6 shadow-[6px_6px_0px_#2D2926]">
+          <div class="flex flex-col gap-3 justify-between border-b-2 border-dashed border-art-charcoal/20 pb-4 md:flex-row md:items-center">
+            <div>
+              <span class="text-[8px] font-black text-slate-400 uppercase tracking-wider block">Receipt ID Reference</span>
+              <span class="font-mono text-3xs font-black text-art-charcoal">${ord.id}</span>
+            </div>
+            <div>
+              <span class="text-[8px] font-black text-slate-400 uppercase tracking-wider block">Placed Date Timestamp</span>
+              <span class="text-3xs font-bold text-art-charcoal">${ord.date}</span>
+            </div>
+            <div>
+              <span class="text-[8px] font-black text-slate-400 uppercase tracking-wider block">Fulfillment Coordinates</span>
+              <span class="rounded bg-art-green border border-art-charcoal text-[8px] font-black px-1.5 py-0.5 text-art-charcoal">DISPATCHED</span>
+            </div>
+          </div>
+          <div class="mt-4 space-y-2 max-h-[140px] overflow-y-auto">
+            ${ord.items.map(i => `
+              <div class="flex items-center justify-between text-3xs py-1 text-slate-600 font-semibold border-b border-art-charcoal/5 last:border-0">
+                <span class="truncate pr-4">${i.product.name} (x${i.quantity})</span>
+                <span class="font-black text-art-charcoal">₹${i.product.price * i.quantity}</span>
+              </div>
+            `).join('')}
+          </div>
+          <div class="mt-4 pt-4 border-t-2 border-art-charcoal flex flex-col md:flex-row justify-between gap-4 text-xs font-semibold">
+            <div>
+              <span class="text-[8px] text-slate-400 uppercase tracking-widest block font-black">Delivering Coordinates To</span>
+              <p class="mt-1 text-3xs text-slate-700 leading-normal">
+                <strong>${ord.shippingDetails.fullName}</strong><br />
+                ${ord.shippingDetails.address}, ${ord.shippingDetails.city} - ${ord.shippingDetails.zipCode}
+              </p>
+            </div>
+            <div>
+              <span class="text-[8px] text-slate-400 uppercase tracking-widest block font-black">Total Paid (${ord.shippingDetails.paymentMethod.toUpperCase()})</span>
+              <span class="text-base font-black text-art-red">₹${ord.total}</span>
+            </div>
+          </div>
+        </div>
+      `).join('');
+      lucide.createIcons();
+    }
+
+    function renderCartUI() {
+      const container = document.getElementById('cart-drawer-items');
+      if (state.cart.length === 0) {
+        container.innerHTML = `
+          <div class="flex flex-col items-center justify-center p-8 text-center bg-art-cream/60 h-64 select-none">
+            <div class="flex h-12 w-12 items-center justify-center rounded-lg border-2 border-art-charcoal bg-art-yellow text-art-charcoal shadow-[2px_2px_0px_#2D2926]"><i data-lucide="shopping-bag" class="w-5 h-5"></i></div>
+            <h3 class="mt-4 text-xs font-black font-serif">Empty Budget Basket</h3>
+            <p class="mt-1 text-[10px] text-slate-500 max-w-[200px] font-semibold leading-relaxed">Fill some exquisite stationery tools directly from our catalogs!</p>
+          </div>
+        `;
+        document.getElementById('cart-subtotal').innerText = '₹0';
+        document.getElementById('cart-shipping').innerText = '₹0';
+        document.getElementById('cart-total').innerText = '₹0';
+        document.getElementById('cart-discount-row').classList.add('hidden');
+        lucide.createIcons();
+        return;
+      }
+
+      container.innerHTML = state.cart.map(c => `
+        <div class="flex items-center gap-3 bg-white p-2.5 rounded-xl border-2 border-art-charcoal shadow-[2px_2px_0px_#2D2926]">
+          <img src="${c.product.image}" class="h-11 w-11 rounded border border-art-charcoal object-cover bg-white shrink-0" />
+          <div class="flex-1 min-w-0">
+            <h4 class="truncate text-3xs font-black text-art-charcoal font-serif">${c.product.name}</h4>
+            <span class="text-[8px] text-slate-400 uppercase tracking-wider block mt-0.5">₹${c.product.price} / each</span>
+            <div class="mt-2 flex items-center justify-between">
+              <div class="flex items-center rounded border-2 border-art-charcoal bg-white">
+                <button onclick="updateQty('${c.product.id}', ${c.quantity - 1})" class="flex h-5 w-5 items-center justify-center font-bold text-art-charcoal hover:bg-slate-50">-</button>
+                <span class="w-6 text-center text-3xs font-black text-art-charcoal">${c.quantity}</span>
+                <button onclick="updateQty('${c.product.id}', ${c.quantity + 1})" class="flex h-5 w-5 items-center justify-center font-bold text-art-charcoal hover:bg-slate-50">+</button>
+              </div>
+              <button onclick="removeFromCart('${c.product.id}')" class="text-slate-400 hover:text-art-red pr-1"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
+            </div>
+          </div>
+          <span class="font-serif font-black text-xs text-art-charcoal pl-2 shrink-0">₹${c.product.price * c.quantity}</span>
+        </div>
+      `).join('');
+
+      // Math calculations
+      const subtotal = state.cart.reduce((acc, c) => acc + c.product.price * c.quantity, 0);
+      const shipping = subtotal > 299 ? 0 : 49;
+      let discount = 0;
+      if (state.coupon) {
+        if (state.coupon.code === 'PRISHA10') discount = Math.round(subtotal * 0.1);
+        else if (state.coupon.code === 'BUDGET50' || state.coupon.code === 'BUNDLE-MAGIC') discount = 50;
+      }
+      const total = Math.max(0, subtotal + shipping - discount);
+
+      document.getElementById('cart-subtotal').innerText = `₹${subtotal}`;
+      document.getElementById('cart-shipping').innerText = shipping === 0 ? 'FREE' : `₹${shipping}`;
+      if (discount > 0) {
+        document.getElementById('cart-discount-label').innerText = `Savings code (${state.coupon.code})`;
+        document.getElementById('cart-discount-val').innerText = `-₹${discount}`;
+        document.getElementById('cart-discount-row').classList.remove('hidden');
+      } else {
+        document.getElementById('cart-discount-row').classList.add('hidden');
+      }
+      document.getElementById('cart-total').innerText = `₹${total}`;
+      lucide.createIcons();
+    }
+
+    // --- LOGIC HOOK BRIDGES ---
+    function addToCart(id) {
+      const product = PRODUCTS.find(p => p.id === id);
+      if (!product) return;
+      const exist = state.cart.find(c => c.product.id === product.id);
+      if (exist) {
+        exist.quantity = Math.min(product.stock, exist.quantity + 1);
+      } else {
+        state.cart.push({ product, quantity: 1 });
+      }
+      triggerToast(`Saved ${product.name} inside cart!`);
+      syncStorage();
+      renderCartUI();
+    }
+
+    function removeFromCart(id) {
+      state.cart = state.cart.filter(c => c.product.id !== id);
+      syncStorage();
+      renderCartUI();
+    }
+
+    function updateQty(id, val) {
+      if (val <= 0) {
+        removeFromCart(id);
+        return;
+      }
+      const product = PRODUCTS.find(p => p.id === id);
+      if (!product) return;
+      const exist = state.cart.find(c => c.product.id === id);
+      if (exist) {
+        exist.quantity = Math.min(product.stock, val);
+      }
+      syncStorage();
+      renderCartUI();
+    }
+
+    function toggleWish(id) {
+      const product = PRODUCTS.find(p => p.id === id);
+      if (!product) return;
+      const idx = state.wishlist.findIndex(w => w.id === id);
+      if (idx !== -1) {
+        state.wishlist.splice(idx, 1);
+        triggerToast(`Removed ${product.name} from Wishlist`);
+      } else {
+        state.wishlist.push(product);
+        triggerToast(`Saved ${product.name} into Wishlist!`);
+      }
+      syncStorage();
+      renderWishlistUI();
+      renderCatalog();
+    }
+
+    // --- CAR DRAWER SIDE PANEL toggles ---
+    function toggleCart(bool) {
+      const dr = document.getElementById('cart-drawer-overlay');
+      if (bool) {
+        dr.classList.remove('hidden');
+        renderCartUI();
+      } else {
+        dr.classList.add('hidden');
+      }
+    }
+
+    // --- APPLING COUPONS ---
+    function applyCoupon() {
+      const val = document.getElementById('coupon-input').value.trim().toUpperCase();
+      const alertNode = document.getElementById('coupon-alert');
+      alertNode.classList.remove('hidden', 'text-art-red', 'text-art-green');
+
+      if (val === 'PRISHA10') {
+        state.coupon = { code: 'PRISHA10', amount: 0 };
+        alertNode.classList.add('text-art-green');
+        alertNode.innerText = "Saves code PRISHA10 applied successfully!";
+        syncStorage();
+        renderCartUI();
+      } else if (val === 'BUDGET50') {
+        state.coupon = { code: 'BUDGET50', amount: 50 };
+        alertNode.classList.add('text-art-green');
+        alertNode.innerText = "Savings code BUDGET50 applied successfully!";
+        syncStorage();
+        renderCartUI();
+      } else {
+        alertNode.classList.add('text-art-red');
+        alertNode.innerText = "Invalid coupon code details!";
+      }
+    }
+
+    function prefillCoupon(val) {
+      document.getElementById('coupon-input').value = val;
+      applyCoupon();
+    }
+
+    // --- CHECKOUT OPERATIONS ---
+    function openCheckout() {
+      if (state.cart.length === 0) {
+        triggerToast('Basket is empty!');
+        return;
+      }
+      toggleCart(false);
+      document.getElementById('checkout-modal-overlay').classList.remove('hidden');
+      document.getElementById('checkout-step-details').classList.remove('hidden');
+      document.getElementById('checkout-step-processing').classList.add('hidden');
+      document.getElementById('checkout-step-success').classList.add('hidden');
+
+      // Sync payable cost
+      const subtotal = state.cart.reduce((acc, c) => acc + c.product.price * c.quantity, 0);
+      const shipping = subtotal > 299 ? 0 : 49;
+      let discount = 0;
+      if (state.coupon) {
+        if (state.coupon.code === 'PRISHA10') discount = Math.round(subtotal * 0.1);
+        else if (state.coupon.code === 'BUDGET50' || state.coupon.code === 'BUNDLE-MAGIC') discount = 50;
+      }
+      const total = Math.max(0, subtotal + shipping - discount);
+      document.getElementById('checkout-payable-total').innerText = `₹${total}`;
+    }
+
+    function closeCheckout() {
+      document.getElementById('checkout-modal-overlay').classList.add('hidden');
+    }
+
+    function setPaymentMethod(method) {
+      state.paymentMethod = method;
+      document.querySelectorAll('.pay-method-btn').forEach(btn => {
+        btn.classList.remove('bg-art-yellow', 'shadow-[2px_2px_0px_#2D2926]', 'border-art-charcoal');
+        btn.classList.add('bg-white', 'border-art-charcoal/30');
+      });
+      const activeBtn = document.getElementById(`btn-pay-${method}`);
+      activeBtn.classList.remove('bg-white', 'border-art-charcoal/30');
+      activeBtn.classList.add('bg-art-yellow', 'shadow-[2px_2px_0px_#2D2926]', 'border-art-charcoal');
+    }
+
+    function submitOrder(e) {
+      e.preventDefault();
+      document.getElementById('checkout-step-details').classList.add('hidden');
+      document.getElementById('checkout-step-processing').classList.remove('hidden');
+
+      setTimeout(() => {
+        const fullName = document.getElementById('form-fullname').value;
+        const email = document.getElementById('form-email').value;
+        const address = document.getElementById('form-address').value;
+        const city = document.getElementById('form-city').value;
+        const zipCode = document.getElementById('form-zip').value;
+        const phone = document.getElementById('form-phone').value;
+
+        const subtotal = state.cart.reduce((acc, c) => acc + c.product.price * c.quantity, 0);
+        const shipping = subtotal > 299 ? 0 : 49;
+        let discount = 0;
+        if (state.coupon) {
+          if (state.coupon.code === 'PRISHA10') discount = Math.round(subtotal * 0.1);
+          else if (state.coupon.code === 'BUDGET50' || state.coupon.code === 'BUNDLE-MAGIC') discount = 50;
+        }
+        const total = Math.max(0, subtotal + shipping - discount);
+
+        const newOrder = {
+          id: `PRISHA-${Math.floor(Math.random() * 900000) + 100000}`,
+          date: new Date().toLocaleDateString('en-US', { day: 'numeric', month: 'short', year: 'numeric' }).toUpperCase(),
+          items: [...state.cart],
+          subtotal,
+          shipping,
+          discount,
+          total,
+          shippingDetails: { fullName, email, address, city, zipCode, phone, paymentMethod: state.paymentMethod }
+        };
+
+        state.orders.unshift(newOrder);
+        state.cart = [];
+        state.coupon = null;
+        syncStorage();
+
+        // Populate Success Step
+        document.getElementById('checkout-success-invoice-box').innerHTML = `
+          <div class="flex justify-between items-center bg-white p-3 rounded-xl border-2 border-art-charcoal shadow-[1.5px_1.5px_0px_#2D2926]">
+            <div>
+              <span class="text-[8px] text-slate-400 font-black uppercase">Order Reference</span>
+              <span class="font-mono text-3xs font-black text-art-charcoal block mt-0.5">${newOrder.id}</span>
+            </div>
+            <div class="text-right">
+              <span class="text-[8px] text-slate-400 font-black uppercase">Date Placed</span>
+              <span class="text-3xs font-black text-art-charcoal block mt-0.5">${newOrder.date}</span>
+            </div>
+          </div>
+          <div>
+            <span class="text-[8px] font-black uppercase block mb-1">Item Slipping Details</span>
+            <div class="max-h-[120px] overflow-y-auto border-2 border-art-charcoal bg-white rounded-xl p-2.5 space-y-1">
+              ${newOrder.items.map(i => `
+                <div class="flex justify-between text-[9px] font-semibold text-slate-600 border-b border-dashed border-art-charcoal/10 pb-1">
+                  <span>${i.product.name} (x${i.quantity})</span>
+                  <span class="font-black text-art-charcoal">₹${i.product.price * i.quantity}</span>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+          <div class="border-t-2 border-dashed border-art-charcoal/20 pt-2 grid grid-cols-2 gap-4 text-3xs">
+            <div>
+              <strong class="uppercase text-[8px] text-slate-400">Shipping Coordinates To</strong>
+              <p class="mt-1">${fullName}<br />${address}, ${city} - ${zipCode}</p>
+            </div>
+            <div>
+              <strong class="uppercase text-[8px] text-slate-400">Dispatch Speed</strong>
+              <p class="mt-1 font-black text-art-charcoal flex items-center gap-1"><i data-lucide="truck" class="w-3.5 h-3.5"></i> Delivered in 3 business days</p>
+            </div>
+          </div>
+        `;
+
+        document.getElementById('checkout-step-processing').classList.add('hidden');
+        document.getElementById('checkout-step-success').classList.remove('hidden');
+        lucide.createIcons();
+      }, 1500);
+    }
+
+    // --- ACTIVE PRODUCT DETAIL MODALS ---
+    let viewedProductId = null;
+    function viewDetails(productId) {
+      viewedProductId = productId;
+      const product = PRODUCTS.find(p => p.id === productId);
+      if (!product) return;
+
+      state.modalQty = 1;
+      document.getElementById('modal-qty-display').innerText = '1';
+
+      document.getElementById('modal-product-image').src = product.image;
+      document.getElementById('modal-product-name').innerText = product.name;
+      document.getElementById('modal-category-badge').innerText = product.category;
+      
+      const stock = document.getElementById('modal-stock-badge');
+      if (product.stock > 0) {
+        stock.className = "text-[9px] font-black px-2 py-0.5 rounded border border-art-green bg-art-green/10 text-art-charcoal uppercase tracking-wide";
+        stock.innerText = `In Stock: ${product.stock}`;
+      } else {
+        stock.className = "text-[9px] font-black px-2 py-0.5 rounded border border-art-red bg-art-red/10 text-art-charcoal uppercase tracking-wide";
+        stock.innerText = `Out of stock`;
+      }
+
+      document.getElementById('modal-product-desc').innerText = product.description;
+
+      const itemsPriceNode = document.getElementById('modal-price-current');
+      itemsPriceNode.innerText = `₹${product.price}`;
+      
+      const origPriceNode = document.getElementById('modal-price-original');
+      const discountTabNode = document.getElementById('modal-discount-tag');
+      const discountSaveNode = document.getElementById('modal-price-save');
+
+      if (product.originalPrice) {
+        origPriceNode.innerText = `₹${product.originalPrice}`;
+        origPriceNode.classList.remove('hidden');
+        const savingStr = `Save ₹${product.originalPrice - product.price}`;
+        discountSaveNode.classList.remove('hidden');
+        discountSaveNode.innerText = savingStr;
+        
+        const savingPercent = Math.round(((product.originalPrice - product.price) / product.originalPrice) * 100);
+        document.getElementById('modal-discount-savings').innerText = `${savingPercent}% Savings`;
+        discountTabNode.classList.remove('hidden');
+      } else {
+        origPriceNode.classList.add('hidden');
+        discountSaveNode.classList.add('hidden');
+        discountTabNode.classList.add('hidden');
+      }
+
+      // Render Features
+      const featNode = document.getElementById('modal-product-features');
+      featNode.innerHTML = product.features.map(f => `
+        <li class="flex items-start gap-1.5 text-xs text-slate-600 font-semibold"><span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-art-yellow border border-art-charcoal"></span><span>${f}</span></li>
+      `).join('');
+
+      // Render stars count
+      const starsBox = document.getElementById('modal-stars-container');
+      starsBox.innerHTML = Array(5).fill(0).map((_, i) => `
+        <i data-lucide="star" class="w-3.5 h-3.5 ${i < Math.floor(product.rating) ? 'fill-art-yellow text-art-charcoal' : 'text-slate-300'}"></i>
+      `).join('');
+      document.getElementById('modal-reviews-count').innerText = `${product.reviewCount} customer ratings`;
+
+      // Render Reviews dynamic
+      document.getElementById('modal-reviews-list').innerHTML = SIMULATED_REVIEWS.map(r => `
+        <div class="rounded-lg border-2 border-art-charcoal bg-white p-3 shadow-[2.5px_2.5px_0px_#2D2926]">
+          <div class="flex items-center justify-between font-bold text-xs">
+            <span>${r.name}</span>
+            <span class="text-slate-400 text-[8px] uppercase">${r.date}</span>
+          </div>
+          <p class="mt-1 text-3xs italic text-slate-500 font-semibold">"${r.text}"</p>
+        </div>
+      `).join('');
+
+      // Wishlist toggle style
+      const wishlistBtn = document.getElementById('modal-wishlist-toggle-btn');
+      const isWish = state.wishlist.some(w => w.id === product.id);
+      if (isWish) {
+        wishlistBtn.className = "flex h-10 w-10 items-center justify-center rounded-lg border-2 border-art-charcoal bg-art-red text-white shadow-[2px_2px_0px_#2D2926] shrink-0";
+      } else {
+        wishlistBtn.className = "flex h-10 w-10 items-center justify-center rounded-lg border-2 border-art-charcoal bg-white text-art-charcoal shadow-[2px_2px_0px_#2D2926] shrink-0";
+      }
+
+      document.getElementById('product-modal-overlay').classList.remove('hidden');
+      lucide.createIcons();
+    }
+
+    function closeProductModal() {
+      document.getElementById('product-modal-overlay').classList.add('hidden');
+    }
+
+    function adjustModalQty(val) {
+      const product = PRODUCTS.find(p => p.id === viewedProductId);
+      if (!product) return;
+      state.modalQty = Math.max(1, Math.min(product.stock, state.modalQty + val));
+      document.getElementById('modal-qty-display').innerText = state.modalQty;
+    }
+
+    function addModalProductToCart() {
+      const product = PRODUCTS.find(p => p.id === viewedProductId);
+      if (!product) return;
+      const exist = state.cart.find(c => c.product.id === product.id);
+      if (exist) {
+        exist.quantity = Math.min(product.stock, exist.quantity + state.modalQty);
+      } else {
+        state.cart.push({ product, quantity: state.modalQty });
+      }
+      triggerToast(`Saved ${state.modalQty} items nested inside cart!`);
+      syncStorage();
+      closeProductModal();
+    }
+
+    function toggleModalProductWishlist() {
+      toggleWish(viewedProductId);
+      viewDetails(viewedProductId);
+    }
+
+    // --- BOOTSTRAP INITIALS INDEX ---
+    window.onload = () => {
+      lucide.createIcons();
+      updateBadges();
+      calcBundleOutput();
+      renderCatalog();
+    };
+  </script>
+</body>
+</html>

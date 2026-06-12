@@ -1,0 +1,6 @@
+{
+  "name": "Prisha Budget Store",
+  "description": "An affordable e-commerce catalog featuring lovely stationery, decorative DIY kits, delicious snacks, and divine Hindu god paintings and small statues.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
